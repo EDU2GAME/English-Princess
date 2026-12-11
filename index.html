@@ -1285,7 +1285,7 @@ body::before {
           <li>اختاري الوحدة الدراسية التي ترغبين بمراجعتها من القائمة (تحتوي كل وحدة على 5 أسئلة متسلسلة).</li>
           <li>اقرئي الجملة باللغة الإنجليزية بتركيز واختاري الكلمة الصحيحة لإكمال الفراغ.</li>
           <li>المستوى المبتدئ بدون مؤقت، والمستوى المتقدم له مؤقت 30 ثانية لكل سؤال.</li>
-          <li>وسائل مساعدة سحرية: 50:50، اتصال بصديقة، الجمهور، إيقاف الوقت، وعصا سحرية 🪄.</li>
+          <li>وسائل مساعدة سحرية: 50:50، اتصال بصديقة، الجمهور، إيقاف الوقت، وعصا سحرية <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ec407a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; display: inline-block;" aria-hidden="true"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>.</li>
           <li>تستطيعين طباعة شهادتك المعتمدة عند اجتيازكِ للوحدة بنجاح 🦄.</li>
         </ul>
       </div>
@@ -1385,7 +1385,7 @@ body::before {
           <button class="lifeline-btn" id="lph" onclick="usePhoneAFriend()" title="اتصال بصديقة" disabled>📱</button>
           <button class="lifeline-btn" id="lau" onclick="useAudiencePoll()" title="استطلاع رأي الطالبات" disabled>👧🏻</button>
           <button class="lifeline-btn" id="lstop" onclick="usePauseTimer()" title="إيقاف الوقت لسؤال واحد" disabled>⏸</button>
-          <button class="lifeline-btn btn-wand" id="lbomb" onclick="useFazaaBomb()" title="عصا سحرية: إخفاء الإجابات الخاطئة" disabled>🪄</button>
+          <button class="lifeline-btn btn-wand" id="lbomb" onclick="useFazaaBomb()" title="عصا سحرية: حذف الإجابات الخاطئة" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg></button>
         </div>
       </div>
 
@@ -1849,9 +1849,12 @@ $('studentName').addEventListener('input', function() {
     if (localHist) {
       const state = JSON.parse(localHist);
       if (state.studentName && state.studentName !== currentName && currentName !== '') {
-         $('prevCertBox').classList.add('hidden');
-      } else if (sessionCompletedLessons.length > 0) {
-         $('prevCertBox').classList.remove('hidden');
+        $('prevCertBox').classList.add('hidden');
+      } else if (state.studentName === currentName && Array.isArray(state.completedLessons) && state.completedLessons.length > 0) {
+        sessionCompletedLessons = state.completedLessons;
+        $('prevCertBox').classList.remove('hidden');
+      } else if (sessionCompletedLessons.length > 0 && currentName === '') {
+        $('prevCertBox').classList.remove('hidden');
       }
     }
   } catch(e) {}
@@ -1881,14 +1884,27 @@ function updatePrevCertBox() {
 
 function resetPlayer() {
   playSelectSound();
-  if(confirm("هل أنتِ متأكدة من رغبتكِ في مسح بيانات وإنجازات الطالبة الحالية للبدء ببطلة جديدة؟ 🌸")) {
-    $('studentName').value = '';
-    $('studentClass').value = '';
-    sessionCompletedLessons = [];
-    localStorage.removeItem('whowants_history_eng5');
-    updatePrevCertBox();
-    $('studentName').focus();
-  }
+  openModal(`
+    <div class="no-print">
+      <div class="modal-icon">🔄</div>
+      <h2 class="modal-title">بطلة جديدة</h2>
+      <p class="modal-text">هل أنتِ متأكدة من رغبتكِ في مسح بيانات وإنجازات الطالبة الحالية للبدء ببطلة جديدة؟ 🌸</p>
+      <div class="actions-cluster">
+        <button class="btn-action btn-gold" onclick="confirmResetPlayer()">نعم، امسح البيانات</button>
+        <button class="btn-action btn-outline" onclick="closeModal()">إلغاء</button>
+      </div>
+    </div>
+  `);
+}
+
+function confirmResetPlayer() {
+  $('studentName').value = '';
+  $('studentClass').value = '';
+  sessionCompletedLessons = [];
+  try { localStorage.removeItem('whowants_history_eng5'); } catch(e) {}
+  updatePrevCertBox();
+  closeModal();
+  $('studentName').focus();
 }
 
 function setLevel(lvl) {
@@ -2316,10 +2332,6 @@ function useFazaaBomb() {
       }, 500);
     }
   });
-
-  setTimeout(() => {
-    handleAnswer(correctIdx);
-  }, 750);
 }
 
 /* =====================================================================
@@ -2446,9 +2458,9 @@ function handleGameOver(won, prizePoints) {
 function preparePrintCertificate(won, prizePoints, studentName, studentClass, isGirl, titleStr) {
   let totalPoints = 0;
   if (sessionCompletedLessons.length > 0) {
-    totalPoints = sessionCompletedLessons.reduce((sum, lesson) => sum + parseInt(lesson.points.replace(/,/g, '')), 0);
+    totalPoints = sessionCompletedLessons.reduce((sum, lesson) => sum + parseInt(lesson.points.replace(/,/g, ''), 10), 0);
   } else {
-    totalPoints = parseInt(prizePoints.replace(/,/g, ''));
+    totalPoints = parseInt(prizePoints.replace(/,/g, ''), 10);
   }
   const totalPointsFormatted = totalPoints.toLocaleString('en-US');
 
@@ -2573,9 +2585,16 @@ function showSavedCertificate() {
     if (localHist) {
       const state = JSON.parse(localHist);
       if (state.studentName && state.studentName !== studentName && studentName !== '') {
-        alert("لقد قمتِ بتغيير اسم البطلة، لا يمكن عرض شهادة سابقة بهذا الاسم. يرجى لعب وحدة واحدة على الأقل لإنشاء شهادة جديدة.");
         sessionCompletedLessons = []; 
         updatePrevCertBox();
+        openModal(`
+          <div class="no-print">
+            <div class="modal-icon">⚠️</div>
+            <h2 class="modal-title">تنبيه</h2>
+            <p class="modal-text">لقد قمتِ بتغيير اسم البطلة، لا يمكن عرض شهادة سابقة بهذا الاسم. يرجى اجتياز وحدة واحدة على الأقل لإنشاء شهادة جديدة.</p>
+            <button class="btn-action btn-gold" onclick="closeModal()">حسناً</button>
+          </div>
+        `);
         return;
       }
     }
@@ -2584,7 +2603,7 @@ function showSavedCertificate() {
   const studentClass = ($('studentClass')?.value || '').trim() || 'الصف الخامس الابتدائي';
   const nameToUse = studentName || 'طالبة المستقبل';
   const isGirl = true;
-  const titleStr = UNITS_DATA[currentUnit] ? UNITS_DATA[currentUnit].title : "Unit 1: Personal Interests";
+  const titleStr = UNITS_DATA[currentUnit] ? UNITS_DATA[currentUnit].title : (sessionCompletedLessons.length > 0 ? sessionCompletedLessons[sessionCompletedLessons.length - 1].lessonTitle : "Unit 1: Personal Interests");
 
   preparePrintCertificate(true, '1,000,000', nameToUse, studentClass, isGirl, titleStr);
   
@@ -2636,9 +2655,22 @@ function exitApplication() {
       <h2 class="modal-title">خروج من اللعبة</h2>
       <p class="modal-text">هل أنتِ متأكدة أنكِ تريدين الخروج من اللعبة نهائياً؟ 🌸</p>
       <div class="actions-cluster">
-        <button class="btn-action btn-danger-outline" style="background:var(--danger); color:#fff !important;" onclick="window.close(); document.body.innerHTML='<div style=\\'display:flex; height:100vh; align-items:center; justify-content:center; flex-direction:column; background:var(--bg-dark);\\'><h1 class=\\'title-gold\\'>إلى اللقاء يا بطلة! 🌸</h1><p style=\\'color:var(--text-main); font-weight:bold;\\'>تم إغلاق اللعبة بنجاح.</p></div>';">نعم، خروج</button>
+        <button class="btn-action btn-danger-outline" style="background:var(--danger); color:#fff !important;" onclick="performExitApp()">نعم، خروج</button>
         <button class="btn-action btn-outline" onclick="closeModal()">إلغاء</button>
       </div>
+    </div>
+  `);
+}
+
+function performExitApp() {
+  clearInterval(timerInterval);
+  try { window.close(); } catch(e) {}
+  openModal(`
+    <div class="no-print">
+      <div class="modal-icon">🌸</div>
+      <h2 class="modal-title">إلى اللقاء يا بطلة!</h2>
+      <p class="modal-text">تم إنهاء الجلسة بنجاح. يمكنكِ إغلاق علامة التبويب الآن أو العودة للعبة.</p>
+      <button class="btn-action btn-gold" onclick="exitToMainMenu()">العودة للعبة</button>
     </div>
   `);
 }
