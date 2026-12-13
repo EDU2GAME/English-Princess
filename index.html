@@ -1107,7 +1107,7 @@ body::before {
 
 .cert-footer-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   margin-top: 24px;
   padding-top: 12px;
@@ -1286,7 +1286,7 @@ body::before {
   .cert-student-name { color: #78350f !important; border-bottom: 2px dashed #b8860b !important; font-size: 40px !important; margin: 10px 0 !important; }
   .cert-lessons-table { margin: 30px auto !important; width: 100% !important; font-size: 16px !important; border-collapse: collapse !important; }
   .cert-lessons-table th { background-color: #fef3c7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 17px !important; }
-  .cert-footer-grid { display: grid !important; grid-template-columns: 1fr 1fr 1fr !important; margin-top: 40px !important; }
+  .cert-footer-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; margin-top: 40px !important; }
 }
 </style>
 </head>
@@ -1344,10 +1344,7 @@ body::before {
       <!-- Credits Box -->
       <div class="credits-box">
         <div class="credits-unified">
-          <div>إعداد وتصميم المعلمة: هدى آل بدايع</div>
-          <div>مديرة المدرسة: سكرية مفتلة</div>
-          <div>إدارة التعليم بالرياض</div>
-          <div>ابتدائية أم تلعة أويلاه</div>
+          <div>إعداد وتصميم المعلمة: هدى المطيري</div>
         </div>
       </div>
     </div>
@@ -1505,11 +1502,9 @@ body::before {
       <div class="cert-header-right">
         <div>المملكة العربية السعودية</div>
         <div>وزارة التعليم</div>
-        <div id="printAdminCity">إدارة التعليم بالرياض</div>
       </div>
       <div class="cert-header-center"></div>
       <div class="cert-header-left">
-        <div id="printSchoolName">ابتدائية أم تلعة أويلاه</div>
         <div>المادة: اللغة الإنجليزية</div>
         <div id="printDate">التاريخ: 1448 هـ</div>
       </div>
@@ -1521,7 +1516,7 @@ body::before {
       <div style="font-size: 15px; font-weight: 700; color: #475569; margin-bottom: 20px;">مسابقة أميرة الإنجليزية</div>
 
       <p class="cert-recipient-intro" id="printAwardIntro">
-        تَشْهَدُ إدارةُ المدرسةِ ومُعَلِّمَةُ المادةِ بأنّ الطالبةَ المبدعة:
+        تَشْهَدُ مُعَلِّمَةُ المادةِ بأنّ الطالبةَ المبدعة:
       </p>
 
       <div class="cert-student-name" id="printStudentName">
@@ -1540,14 +1535,10 @@ body::before {
     <div class="cert-footer-grid">
       <div class="cert-signature-box">
         <div id="printTeacherTitle">معلمة المادة:</div>
-        <div id="printTeacherName" style="color: #92400e; font-size: 18px; margin-top: 4px;">هدى آل بدايع</div>
+        <div id="printTeacherName" style="color: #92400e; font-size: 18px; margin-top: 4px;">هدى المطيري</div>
       </div>
       <div class="cert-signature-box">
         <div class="cert-stamp">ختم التميز<br>1,000,000</div>
-      </div>
-      <div class="cert-signature-box">
-        <div id="printPrincipalTitle" style="color: #475569; font-size: 18px;">المديرة:</div>
-        <div style="color: #92400e; font-size: 18px; margin-top: 4px;">سكرية مفتلة</div>
       </div>
     </div>
   </div>
@@ -2523,7 +2514,7 @@ function preparePrintCertificate(won, prizePoints, studentName, studentClass, is
 
   const printAwardIntro = document.querySelector('#printableCertificate #printAwardIntro');
   if (printAwardIntro) {
-    printAwardIntro.textContent = `تَشْهَدُ إدارةُ المدرسةِ ومُعَلِّمَةُ المادةِ بأنّ الطالبةَ المبدعة:`;
+    printAwardIntro.textContent = `تَشْهَدُ مُعَلِّمَةُ المادةِ بأنّ الطالبةَ المبدعة:`;
   }
 
   const printAwardBody = document.querySelector('#printableCertificate #printAwardBody');
