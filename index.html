@@ -112,6 +112,20 @@ body::before {
   font-weight: 800;
 }
 
+.wand-svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.wand-svg-inline {
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  vertical-align: -4px;
+}
+
 /* ===============================
    START SCREEN LAYOUT
 ================================ */
@@ -216,8 +230,16 @@ body::before {
   margin-top: 6px;
 }
 
-.rules-container h3 {
-  margin-bottom: 12px;
+.rules-container h3.rules-title {
+  margin-bottom: 14px;
+  color: var(--neon-cyan);
+  font-size: 26px;
+  font-weight: 900;
+  background: rgba(126, 87, 194, 0.09);
+  padding: 8px 20px;
+  border-radius: 16px;
+  border-bottom: 2px dashed rgba(126, 87, 194, 0.45);
+  text-shadow: 0 2px 6px rgba(126, 87, 194, 0.18);
 }
 
 .rules-list {
@@ -244,12 +266,14 @@ body::before {
 /* Level Toggle Buttons */
 .level-toggle-group {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 20px;
+  flex-wrap: wrap;
 }
 
 .level-option {
   flex: 1;
+  min-width: 120px;
   cursor: pointer;
 }
 
@@ -271,6 +295,7 @@ body::before {
   font-size: 14px;
   transition: all 0.3s ease;
   user-select: none;
+  text-align: center;
 }
 
 .level-option input:checked + span {
@@ -281,7 +306,7 @@ body::before {
   transform: scale(1.05);
 }
 
-/* Units Grid (4 Units) */
+/* Units Grid */
 .tables-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -330,6 +355,15 @@ body::before {
   padding-top: 16px;
   border-top: 2px dashed var(--border-subtle);
   text-align: center;
+}
+
+.credits-unified {
+  font-family: inherit;
+  color: var(--primary-gold);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.75;
+  text-shadow: 0 2px 4px rgba(236, 64, 122, 0.2);
 }
 
 /* ===============================
@@ -432,6 +466,15 @@ body::before {
   line-height: 1.2;
 }
 
+.top-bar-subtitle {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
 .top-bar-left {
   display: flex;
   align-items: center;
@@ -471,7 +514,7 @@ body::before {
   background: #ffffff;
   color: var(--primary-gold-dark);
   cursor: pointer;
-  border: 3px solid var(--primary-gold-light); 
+  border: 3px solid var(--primary-gold-light);
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   align-items: center;
@@ -486,8 +529,8 @@ body::before {
 }
 
 .lifeline-btn.btn-wand {
-  font-size: 22px;
-  color: var(--text-main);
+  font-size: 24px;
+  color: #c2185b;
 }
 
 .lifeline-btn:hover:not(:disabled) {
@@ -603,7 +646,7 @@ body::before {
 
 .qbox-meta {
   color: #ffffff;
-  font-size: 18px; 
+  font-size: 18px;
   font-weight: 800;
   margin-bottom: 12px;
   display: inline-block;
@@ -954,7 +997,7 @@ body::before {
    CERTIFICATE SHEET DESIGN (UNTOUCHED)
 ================================ */
 #printableCertificate {
-  display: none; 
+  display: none;
 }
 
 .cert-preview-card {
@@ -1128,7 +1171,7 @@ body::before {
 }
 
 /* =========================================
-   MOBILE RESPONSIVENESS QUERIES 
+   MOBILE RESPONSIVENESS QUERIES
 ========================================= */
 @media (max-width: 1024px) {
   .game-top-bar {
@@ -1220,7 +1263,7 @@ body::before {
   }
 
   #printableCertificate {
-    display: block !important; 
+    display: block !important;
     visibility: visible !important;
     position: static !important;
     width: 100% !important;
@@ -1280,19 +1323,27 @@ body::before {
       
       <!-- Rules List -->
       <div class="rules-container" style="margin-top: 20px;">
-        <h3>قواعد اللعبة</h3>
+        <h3 class="rules-title">قواعد اللعبة</h3>
         <ul class="rules-list">
-          <li>اختاري الوحدة الدراسية التي ترغبين بمراجعتها من القائمة (تحتوي كل وحدة على 5 أسئلة متسلسلة).</li>
-          <li>اقرئي الجملة باللغة الإنجليزية بتركيز واختاري الكلمة الصحيحة لإكمال الفراغ.</li>
-          <li>المستوى المبتدئ بدون مؤقت، والمستوى المتقدم له مؤقت 30 ثانية لكل سؤال.</li>
-          <li>وسائل مساعدة سحرية: 50:50، اتصال بصديقة، الجمهور، إيقاف الوقت، وعصا سحرية <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ec407a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -3px; display: inline-block;" aria-hidden="true"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>.</li>
+          <li>اختاري الوحدة الدراسية التي ترغبين بمراجعتها من القائمة.</li>
+          <li>اقرئي الجملة أو العبارة باللغة الإنجليزية بتركيز واختاري الإجابة الصحيحة.</li>
+          <li>المستوى المبتدئ بدون مؤقت، والمتقدم بمؤقت 30 ثانية، والمحترف بمؤقت 10 ثوانٍ بدون وسائل مساعدة.</li>
+          <li>وسائل مساعدة سحرية: 50:50، اتصال بصديقة، الجمهور، إيقاف الوقت، وعصا سحرية
+            <svg class="wand-svg-inline" viewBox="0 0 24 24" width="22" height="22" aria-label="عصا سحرية">
+              <line x1="4" y1="20" x2="15" y2="9" stroke="#c2185b" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M15.5 3.5 L16.9 6.8 L20.5 8.2 L16.9 9.6 L15.5 12.9 L14.1 9.6 L10.5 8.2 L14.1 6.8 Z" fill="#ec407a" stroke="#880e4f" stroke-width="0.9"/>
+              <circle cx="8" cy="5.5" r="1.5" fill="#7e57c2"/>
+              <circle cx="20" cy="15" r="1.5" fill="#7e57c2"/>
+              <circle cx="12" cy="16.5" r="1.2" fill="#ec407a"/>
+            </svg>.
+          </li>
           <li>تستطيعين طباعة شهادتك المعتمدة عند اجتيازكِ للوحدة بنجاح 🦄.</li>
         </ul>
       </div>
 
       <!-- Credits Box -->
       <div class="credits-box">
-        <div style="font-family: inherit; color: var(--text-main); font-size: 18px; font-weight: 800; line-height: 1.8;">
+        <div class="credits-unified">
           <div>إعداد وتصميم المعلمة: هدى آل بدايع</div>
           <div>مديرة المدرسة: سكرية مفتلة</div>
           <div>إدارة التعليم بالرياض</div>
@@ -1320,25 +1371,29 @@ body::before {
           <input type="radio" name="gameLevel" value="advanced" checked onchange="setLevel('advanced')">
           <span>⚡ متقدم (30 ثانية)</span>
         </label>
+        <label class="level-option">
+          <input type="radio" name="gameLevel" value="pro" onchange="setLevel('pro')">
+          <span>🔥 محترف (10 ثوانٍ)</span>
+        </label>
       </div>
 
-      <!-- 4 English Units Grid -->
+      <!-- English Units Grid -->
       <div class="tables-grid">
         <button class="table-btn" onclick="selectUnit(1)">
-          <span>Unit 1: Personal Interests</span>
-          <span class="unit-sub">الوحدة 1: الاهتمامات الشخصية</span>
+          <span>Personal Interests</span>
+          <span class="unit-sub">الوحدة الأولى</span>
         </button>
         <button class="table-btn" onclick="selectUnit(2)">
-          <span>Unit 2: Job Paths</span>
-          <span class="unit-sub">الوحدة 2: المسارات المهنية</span>
+          <span>House Design</span>
+          <span class="unit-sub">الوحدة الثانية</span>
         </button>
         <button class="table-btn" onclick="selectUnit(3)">
-          <span>Unit 3: House Design</span>
-          <span class="unit-sub">الوحدة 3: تصميم المنزل</span>
+          <span>Job Paths</span>
+          <span class="unit-sub">الوحدة الثالثة</span>
         </button>
         <button class="table-btn" onclick="selectUnit(4)">
-          <span>Unit 4: Glorious Food</span>
-          <span class="unit-sub">الوحدة 4: الطعام الشهي</span>
+          <span>Glorious Food</span>
+          <span class="unit-sub">الوحدة الرابعة</span>
         </button>
       </div>
 
@@ -1373,19 +1428,30 @@ body::before {
     </div>
 
     <div class="top-bar-center">
-      <h1 class="title-red-neon" style="font-size: 30px;">أميرة الإنجليزية 🌸</h1>
+      <h1 class="title-red-neon" style="font-size: 30px;">
+        أميرة الإنجليزية 🌸
+        <span class="top-bar-subtitle">English Princess</span>
+      </h1>
     </div>
 
     <!-- Top-Left: 3 lifeline buttons top, 2 lifeline buttons bottom + Timer -->
     <div class="top-bar-left">
-      <div class="lifelines-block">
+      <div class="lifelines-block" id="lifelinesBlock">
         <span class="lifelines-label">مساعدة سحرية</span>
         <div class="lifelines-wrapper">
           <button class="lifeline-btn btn-5050" id="l50" onclick="useFiftyFifty()" title="حذف إجابتين (50:50)" disabled>50:50</button>
           <button class="lifeline-btn" id="lph" onclick="usePhoneAFriend()" title="اتصال بصديقة" disabled>📱</button>
           <button class="lifeline-btn" id="lau" onclick="useAudiencePoll()" title="استطلاع رأي الطالبات" disabled>👧🏻</button>
           <button class="lifeline-btn" id="lstop" onclick="usePauseTimer()" title="إيقاف الوقت لسؤال واحد" disabled>⏸</button>
-          <button class="lifeline-btn btn-wand" id="lbomb" onclick="useFazaaBomb()" title="عصا سحرية: حذف الإجابات الخاطئة" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h.01"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg></button>
+          <button class="lifeline-btn btn-wand" id="lbomb" onclick="useFazaaBomb()" title="عصا سحرية: إخفاء الإجابات الخاطئة" disabled>
+            <svg class="wand-svg" viewBox="0 0 24 24" width="26" height="26" aria-label="عصا سحرية">
+              <line x1="4.5" y1="19.5" x2="15" y2="9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M15.5 3.2 L17 6.8 L20.8 8.2 L17 9.6 L15.5 13.2 L14 9.6 L10.2 8.2 L14 6.8 Z" fill="#ec407a" stroke="currentColor" stroke-width="1"/>
+              <circle cx="7.5" cy="5.5" r="1.5" fill="#7e57c2"/>
+              <circle cx="20" cy="15" r="1.5" fill="#7e57c2"/>
+              <circle cx="12" cy="16.5" r="1.2" fill="#ec407a"/>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -1397,14 +1463,14 @@ body::before {
 
   <div class="lesson-ribbon">
     <span class="lesson-ribbon-unit" id="ribbonUnitBadge">اللغة الإنجليزية - خامس</span>
-    <span class="lesson-ribbon-title" id="ribbonLessonTitle">Unit 1: Personal Interests</span>
+    <span class="lesson-ribbon-title" id="ribbonLessonTitle">Personal Interests</span>
   </div>
 
   <div class="game-layout">
     <div>
       <div class="qbox-container" id="qbox">
-        <div class="qbox-meta" id="qnumText">السؤال 1 من 5</div>
-        <div class="qbox-text" id="qtext" style="direction: ltr;">My favorite hobby is ______. I like painting pictures.</div>
+        <div class="qbox-meta" id="qnumText">السؤال 1 من 15</div>
+        <div class="qbox-text" id="qtext" style="direction: ltr;">1. The word (unfriendly) means someone who talks to everyone.</div>
       </div>
       <div class="answers-grid" id="answersContainer">
         <!-- Injected dynamically -->
@@ -1481,7 +1547,7 @@ body::before {
       </div>
       <div class="cert-signature-box">
         <div id="printPrincipalTitle" style="color: #475569; font-size: 18px;">المديرة:</div>
-        <div style="color: #92400e; font-size: 18px; margin-top: 4px;">سكرية مفتلة</div> 
+        <div style="color: #92400e; font-size: 18px; margin-top: 4px;">سكرية مفتلة</div>
       </div>
     </div>
   </div>
@@ -1660,131 +1726,91 @@ function toggleSound() {
 }
 
 /* =====================================================================
-   QUESTIONS BANK FROM ATTACHED GRADE 5 EXAM (ORDERED AS PROVIDED)
+   QUESTIONS BANK FROM 5TH GRADE ENGLISH REVISION (ANSWER KEY APPLIED)
    ===================================================================== */
 const UNITS_DATA = {
   1: {
-    title: "Unit 1: Personal Interests",
-    arTitle: "الوحدة 1: الاهتمامات الشخصية",
+    title: "Personal Interests",
+    arTitle: "الوحدة الأولى",
     questions: [
-      {
-        q: "1. My favorite hobby is ______. I like painting pictures.",
-        a: ["cooking", "drawing", "swimming", "camping"],
-        c: 1
-      },
-      {
-        q: "2. He ______ video games every evening.",
-        a: ["play", "plays", "playing", "is play"],
-        c: 1
-      },
-      {
-        q: "3. ______ do you like doing in your free time? — I like reading.",
-        a: ["Where", "What", "Who", "How many"],
-        c: 1
-      },
-      {
-        q: "4. We don't ______ collecting stamps.",
-        a: ["likes", "liked", "like", "liking"],
-        c: 2
-      },
-      {
-        q: "5. She enjoys ______ outdoors in the park.",
-        a: ["walk", "walks", "walking", "walked"],
-        c: 2
-      }
+      { q: "1. The word (unfriendly) means someone who talks to everyone.", a: ["True (صح)", "False (خطأ)"], c: 1 },
+      { q: "2. ( Untidy ) means neat and well-organized.", a: ["True (صح)", "False (خطأ)"], c: 1 },
+      { q: "3. ( Friendly ) describes someone who is kind and nice to others.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "4. We spell the word (enjoy) with the letter (j).", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "5. ( Excited ) means feeling very happy and enthusiastic about something.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "6. The opposite of (tidy) is (untidy).", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "7. We spell the word (sport) with the letter (o).", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "8. Choose the correct question order:", a: ["What sport do you play?", "What do sport you play?", "Do sport what you play?"], c: 0 },
+      { q: "9. Choose the missing letter: en__oy", a: ["g", "j", "y"], c: 1 },
+      { q: "10. Choose the missing letter: ex__ited", a: ["s", "k", "c"], c: 2 },
+      { q: "11. My hair is ......................... , I need to brush it.", a: ["untidy", "friendly", "excited"], c: 0 },
+      { q: "12. He is very ......................... , he never talks to anyone.", a: ["excited", "enjoy", "unfriendly"], c: 2 },
+      { q: "13. Choose the missing letter: fr__endly", a: ["i", "a", "o"], c: 0 },
+      { q: "14. The room is clean and ......................... .", a: ["tidy", "untidy", "unfriendly"], c: 0 },
+      { q: "15. Choose the correct question order:", a: ["What hobby does she like?", "What does hobby she like?", "Hobby what does she like?"], c: 0 }
     ]
   },
   2: {
-    title: "Unit 2: Job Paths",
-    arTitle: "الوحدة 2: المسارات المهنية",
+    title: "House Design",
+    arTitle: "الوحدة الثانية",
     questions: [
-      {
-        q: "6. A ______ helps sick people in the hospital.",
-        a: ["chef", "doctor", "pilot", "farmer"],
-        c: 1
-      },
-      {
-        q: "7. What do you want to ______ when you grow up?",
-        a: ["be", "is", "am", "are"],
-        c: 0
-      },
-      {
-        q: "8. A firefighter ______ fires and helps people stay safe.",
-        a: ["stops", "stop", "stopping", "stopped"],
-        c: 0
-      },
-      {
-        q: "9. My uncle is an ______. He designs buildings.",
-        a: ["artist", "architect", "nurse", "baker"],
-        c: 1
-      },
-      {
-        q: "10. ______ works on a farm and grows vegetables?",
-        a: ["What", "Where", "Who", "When"],
-        c: 2
-      }
+      { q: "1. ( The books are on the shelf. ) is a correct sentence.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "2. ( They are going to visit the museum tomorrow. ) refers to a future plan.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "3. ( Instead ) is used when replacing one thing with another.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "4. ( She going to ) buy a new notebook is grammatically correct.", a: ["True (صح)", "False (خطأ)"], c: 1 },
+      { q: "5. A ( cushion ) is a soft pillow used on a sofa or chair.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "6. We use (going to) after (am / is / are) to talk about future plans.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "7. We spell the word (shelf) with the letter (e).", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "8. Choose the correct sentence order:", a: ["Go shopping we will this weekend.", "We will go shopping this weekend.", "This weekend go shopping will we."], c: 1 },
+      { q: "9. The books are on the ......................... .", a: ["shelf", "take", "front"], c: 0 },
+      { q: "10. ......................... of science we have geography now.", a: ["Else", "Instead", "Cushion"], c: 1 },
+      { q: "11. She is ......................... come to my house.", a: ["will", "go to", "going to"], c: 2 },
+      { q: "12. Are we ......................... watch a movie this evening?", a: ["will", "going to", "go"], c: 1 },
+      { q: "13. We are ......................... travel to Jeddah next week.", a: ["going to", "go", "will to"], c: 0 },
+      { q: "14. Choose the correct sentence order:", a: ["Going to she is read a story.", "She is going to read a story.", "Read going to she is a story."], c: 1 },
+      { q: "15. I don't have tea; I will drink juice ......................... .", a: ["instead", "shelf", "cushion"], c: 0 }
     ]
   },
   3: {
-    title: "Unit 3: House Design",
-    arTitle: "الوحدة 3: تصميم المنزل",
+    title: "Job Paths",
+    arTitle: "الوحدة الثالثة",
     questions: [
-      {
-        q: "11. We sleep in the ______ at night.",
-        a: ["kitchen", "bedroom", "garage", "garden"],
-        c: 1
-      },
-      {
-        q: "12. The sofa is ______ the living room.",
-        a: ["in", "on", "under", "at"],
-        c: 0
-      },
-      {
-        q: "13. There ______ two lamps on the desk.",
-        a: ["is", "am", "are", "was"],
-        c: 2
-      },
-      {
-        q: "14. The ______ is downstairs under the house.",
-        a: ["balcony", "basement", "roof", "garden"],
-        c: 1
-      },
-      {
-        q: "15. The picture is ______ the wall.",
-        a: ["in", "on", "between", "under"],
-        c: 1
-      }
+      { q: "1. A (pilot) is someone who builds houses.", a: ["True (صح)", "False (خطأ)"], c: 1 },
+      { q: "2. A (waiter) is someone who serves food.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "3. The tag question for ( He isn't busy ) is ( is he? ).", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "4. A ( flight attendant ) works on an airplane and helps passengers.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "5. ( She's happy, isn't she? ) is a correct tag question.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "6. A (driver) is someone who drives buses and cars.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "7. The tag question for ( That wasn't the airport ) is ( wasn't it? ).", a: ["True (صح)", "False (خطأ)"], c: 1 },
+      { q: "8. He drives buses and cars. He is a ......................... .", a: ["pilot", "driver", "waiter"], c: 1 },
+      { q: "9. He flies planes. He is a ......................... .", a: ["waiter", "pilot", "driver"], c: 1 },
+      { q: "10. Layla is sure she ......................... be an artist. She hates painting.", a: ["may", "is going to", "isn't going to"], c: 2 },
+      { q: "11. He's a flight attendant, ......................... ?", a: ["is he", "isn't he", "doesn't he"], c: 1 },
+      { q: "12. That wasn't the airport, ......................... ?", a: ["was it", "wasn't it", "is it"], c: 0 },
+      { q: "13. He works in a restaurant and serves food. He is a ......................... .", a: ["pilot", "waiter", "driver"], c: 1 },
+      { q: "14. She is a teacher, ......................... ?", a: ["isn't she", "is she", "doesn't she"], c: 0 },
+      { q: "15. You aren't late for school, ......................... ?", a: ["are you", "aren't you", "do you"], c: 0 }
     ]
   },
   4: {
-    title: "Unit 4: Glorious Food",
-    arTitle: "الوحدة 4: الطعام الشهي",
+    title: "Glorious Food",
+    arTitle: "الوحدة الرابعة",
     questions: [
-      {
-        q: "16. I need a ______ of soup for lunch.",
-        a: ["bowl", "slice", "bar", "bunch"],
-        c: 0
-      },
-      {
-        q: "17. Would you like ______ orange juice?",
-        a: ["some", "a", "an", "many"],
-        c: 0
-      },
-      {
-        q: "18. ______ apples do we have in the fridge?",
-        a: ["How much", "How many", "How long", "How old"],
-        c: 1
-      },
-      {
-        q: "19. Please pass me a ______ of bread.",
-        a: ["slice", "cup", "bottle", "jar"],
-        c: 0
-      },
-      {
-        q: "20. Dates and honey are ______ foods.",
-        a: ["delicious", "noisy", "heavy", "sleepy"],
-        c: 0
-      }
+      { q: "1. A (psychologist) is someone who studies people's behaviors.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "2. When we add (-ist) to (tour), it becomes (tourist).", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "3. ( Flour ) and ( sugar ) are white ingredients.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "4. ( Bake ) means to use your nose to sense food.", a: ["True (صح)", "False (خطأ)"], c: 1 },
+      { q: "5. ( Mix ) means to combine different ingredients together.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "6. When we add (-ist) to (cycle), it becomes (cyclist).", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "7. A (journalist) is someone who reports the news.", a: ["True (صح)", "False (خطأ)"], c: 0 },
+      { q: "8. Someone who is trained in science is a ......................... .", a: ["journalist", "scientist", "receptionist"], c: 1 },
+      { q: "9. Someone who reports the news is a ......................... .", a: ["therapist", "scientist", "journalist"], c: 2 },
+      { q: "10. Add (-ist) to the word (cycle): .........................", a: ["cycleist", "cyclist", "cyclest"], c: 1 },
+      { q: "11. It gives instructions to prepare food: .........................", a: ["snack", "recipe", "topping"], c: 1 },
+      { q: "12. To do this, you cook something in a hot oven: .........................", a: ["smell", "bake", "mix"], c: 1 },
+      { q: "13. Add (-ist) to the word (art): .........................", a: ["artist", "artor", "artian"], c: 0 },
+      { q: "14. Someone who welcomes visitors at a hotel or office is a ......................... .", a: ["receptionist", "cyclist", "scientist"], c: 0 },
+      { q: "15. First, ......................... the flour, sugar, and eggs in a bowl.", a: ["mix", "smell", "bake"], c: 0 }
     ]
   }
 };
@@ -1849,12 +1875,9 @@ $('studentName').addEventListener('input', function() {
     if (localHist) {
       const state = JSON.parse(localHist);
       if (state.studentName && state.studentName !== currentName && currentName !== '') {
-        $('prevCertBox').classList.add('hidden');
-      } else if (state.studentName === currentName && Array.isArray(state.completedLessons) && state.completedLessons.length > 0) {
-        sessionCompletedLessons = state.completedLessons;
-        $('prevCertBox').classList.remove('hidden');
-      } else if (sessionCompletedLessons.length > 0 && currentName === '') {
-        $('prevCertBox').classList.remove('hidden');
+         $('prevCertBox').classList.add('hidden');
+      } else if (sessionCompletedLessons.length > 0) {
+         $('prevCertBox').classList.remove('hidden');
       }
     }
   } catch(e) {}
@@ -1884,27 +1907,14 @@ function updatePrevCertBox() {
 
 function resetPlayer() {
   playSelectSound();
-  openModal(`
-    <div class="no-print">
-      <div class="modal-icon">🔄</div>
-      <h2 class="modal-title">بطلة جديدة</h2>
-      <p class="modal-text">هل أنتِ متأكدة من رغبتكِ في مسح بيانات وإنجازات الطالبة الحالية للبدء ببطلة جديدة؟ 🌸</p>
-      <div class="actions-cluster">
-        <button class="btn-action btn-gold" onclick="confirmResetPlayer()">نعم، امسح البيانات</button>
-        <button class="btn-action btn-outline" onclick="closeModal()">إلغاء</button>
-      </div>
-    </div>
-  `);
-}
-
-function confirmResetPlayer() {
-  $('studentName').value = '';
-  $('studentClass').value = '';
-  sessionCompletedLessons = [];
-  try { localStorage.removeItem('whowants_history_eng5'); } catch(e) {}
-  updatePrevCertBox();
-  closeModal();
-  $('studentName').focus();
+  if(confirm("هل أنتِ متأكدة من رغبتكِ في مسح بيانات وإنجازات الطالبة الحالية للبدء ببطلة جديدة؟ 🌸")) {
+    $('studentName').value = '';
+    $('studentClass').value = '';
+    sessionCompletedLessons = [];
+    localStorage.removeItem('whowants_history_eng5');
+    updatePrevCertBox();
+    $('studentName').focus();
+  }
 }
 
 function setLevel(lvl) {
@@ -1943,6 +1953,16 @@ function checkStudentName() {
   return true;
 }
 
+function buildPrizesForCount(count) {
+  const base = ["1,000", "10,000", "100,000", "500,000", "1,000,000"];
+  if (count === base.length) return [...base];
+  return Array.from({ length: count }, (_, idx) => {
+    if (idx === count - 1) return "1,000,000";
+    const val = Math.round(((idx + 1) / count) * 1000000);
+    return val.toLocaleString('en-US');
+  });
+}
+
 function selectUnit(unitNum) {
   if (!checkStudentName()) return;
 
@@ -1964,7 +1984,7 @@ function selectUnit(unitNum) {
   currentUnit = unitNum;
   const unitObj = UNITS_DATA[unitNum];
   currentQuestions = unitObj.questions;
-  currentPrizes = ["1,000", "10,000", "100,000", "500,000", "1,000,000"];
+  currentPrizes = buildPrizesForCount(currentQuestions.length);
 
   setupGameScreen(unitObj.title);
   restartLesson();
@@ -1979,11 +1999,23 @@ function setupGameScreen(titleStr) {
   $('ribbonLessonTitle').textContent = titleStr;
 
   const timerWidget = $('timerWidget');
+  const lifelinesBlock = $('lifelinesBlock');
+  const lstopBtn = $('lstop');
+
   if (gameLevel === 'beginner') {
     if (timerWidget) timerWidget.classList.add('hidden');
+    if (lifelinesBlock) lifelinesBlock.classList.remove('hidden');
+    if (lstopBtn) lstopBtn.classList.add('hidden');
+  } else if (gameLevel === 'pro') {
+    timeLimit = 10;
+    if (timerWidget) timerWidget.classList.remove('hidden');
+    if (lifelinesBlock) lifelinesBlock.classList.add('hidden');
+    if (lstopBtn) lstopBtn.classList.add('hidden');
   } else {
     timeLimit = 30;
     if (timerWidget) timerWidget.classList.remove('hidden');
+    if (lifelinesBlock) lifelinesBlock.classList.remove('hidden');
+    if (lstopBtn) lstopBtn.classList.remove('hidden');
   }
 
   const startExit = $('startExitBtn');
@@ -2041,7 +2073,7 @@ function loadQuestion() {
   }
 
   renderLadder();
-  if (gameLevel === 'advanced') {
+  if (gameLevel === 'advanced' || gameLevel === 'pro') {
     startTimer();
   } else {
     clearInterval(timerInterval);
@@ -2079,19 +2111,20 @@ function getAnswerButtons() {
 
 function updateLifelinesUI() {
   const hasQ = currentQuestions && currentQuestions.length > 0;
-  const l50 = $('l50'); if (l50) l50.disabled = lifelinesUsed.fifty || isAnswered || !hasQ;
-  const lph = $('lph'); if (lph) lph.disabled = lifelinesUsed.phone || isAnswered || !hasQ;
-  const lau = $('lau'); if (lau) lau.disabled = lifelinesUsed.audience || isAnswered || !hasQ;
-  const lstop = $('lstop'); if (lstop) lstop.disabled = lifelinesUsed.pause || isAnswered || !hasQ || gameLevel !== 'advanced';
-  const lbomb = $('lbomb'); if (lbomb) lbomb.disabled = lifelinesUsed.bomb || isAnswered || !hasQ;
+  const isPro = gameLevel === 'pro';
+  const l50 = $('l50'); if (l50) l50.disabled = isPro || lifelinesUsed.fifty || isAnswered || !hasQ;
+  const lph = $('lph'); if (lph) lph.disabled = isPro || lifelinesUsed.phone || isAnswered || !hasQ;
+  const lau = $('lau'); if (lau) lau.disabled = isPro || lifelinesUsed.audience || isAnswered || !hasQ;
+  const lstop = $('lstop'); if (lstop) lstop.disabled = isPro || lifelinesUsed.pause || isAnswered || !hasQ || gameLevel !== 'advanced';
+  const lbomb = $('lbomb'); if (lbomb) lbomb.disabled = isPro || lifelinesUsed.bomb || isAnswered || !hasQ;
 }
 
 /* =====================================================================
-   TIMER ENGINE (ADVANCED LEVEL ONLY - 30s)
+   TIMER ENGINE (ADVANCED 30s & PRO 10s)
    ===================================================================== */
 function startTimer() {
   clearInterval(timerInterval);
-  if (gameLevel !== 'advanced') return;
+  if (gameLevel !== 'advanced' && gameLevel !== 'pro') return;
   timeLeft = timeLimit;
   drawTimer();
   
@@ -2111,7 +2144,7 @@ function drawTimer() {
   if (widget) {
     const percent = (timeLeft / timeLimit) * 100;
     widget.style.setProperty('--p', `${percent}%`);
-    widget.classList.toggle('low', timeLeft <= Math.floor(timeLimit/3));
+    widget.classList.toggle('low', timeLeft <= Math.max(3, Math.floor(timeLimit/3)));
   }
   const tNum = $('timerNum');
   if (tNum) tNum.textContent = timeLeft;
@@ -2181,7 +2214,7 @@ function handleAnswer(choiceIdx) {
    HELPER LIFELINES
    ===================================================================== */
 function useFiftyFifty() {
-  if (lifelinesUsed.fifty || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  if (gameLevel === 'pro' || lifelinesUsed.fifty || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
   lifelinesUsed.fifty = true;
   updateLifelinesUI();
   playSelectSound();
@@ -2194,7 +2227,8 @@ function useFiftyFifty() {
   }
 
   wrongIndices.sort(() => Math.random() - 0.5);
-  hiddenIndices = wrongIndices.slice(0, 2);
+  const removeCount = Math.min(2, Math.max(1, wrongIndices.length - 1));
+  hiddenIndices = wrongIndices.slice(0, removeCount);
 
   const btns = getAnswerButtons();
   hiddenIndices.forEach(idx => {
@@ -2206,7 +2240,7 @@ function useFiftyFifty() {
 }
 
 function usePhoneAFriend() {
-  if (lifelinesUsed.phone || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  if (gameLevel === 'pro' || lifelinesUsed.phone || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
   lifelinesUsed.phone = true;
   updateLifelinesUI();
   playSelectSound();
@@ -2240,7 +2274,7 @@ function usePhoneAFriend() {
 }
 
 function useAudiencePoll() {
-  if (lifelinesUsed.audience || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  if (gameLevel === 'pro' || lifelinesUsed.audience || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
   lifelinesUsed.audience = true;
   updateLifelinesUI();
   playSelectSound();
@@ -2315,7 +2349,7 @@ function usePauseTimer() {
 }
 
 function useFazaaBomb() {
-  if (lifelinesUsed.bomb || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
+  if (gameLevel === 'pro' || lifelinesUsed.bomb || isAnswered || !currentQuestions || !currentQuestions[curQIndex]) return;
   lifelinesUsed.bomb = true;
   updateLifelinesUI();
   playBombSound(); 
@@ -2332,6 +2366,10 @@ function useFazaaBomb() {
       }, 500);
     }
   });
+
+  setTimeout(() => {
+    handleAnswer(correctIdx);
+  }, 750);
 }
 
 /* =====================================================================
@@ -2350,6 +2388,10 @@ function handleGameOver(won, prizePoints) {
   const isGirl = true;
   const titleStr = UNITS_DATA[currentUnit] ? UNITS_DATA[currentUnit].title : `Unit ${currentUnit}`;
 
+  const levelDisplay = gameLevel === 'pro'
+    ? 'محترف 🔥'
+    : (gameLevel === 'advanced' ? 'متقدم ⚡' : 'مبتدئ 🌱');
+
   if (won) {
     playFanfareSound();
 
@@ -2360,7 +2402,7 @@ function handleGameOver(won, prizePoints) {
       points: prizePoints,
       date: new Date().toLocaleDateString('ar-SA'),
       time: formattedTime,
-      level: gameLevel === 'advanced' ? 'متقدم ⚡' : 'مبتدئ 🌱'
+      level: levelDisplay
     };
 
     if (existingIdx >= 0) {
@@ -2458,9 +2500,9 @@ function handleGameOver(won, prizePoints) {
 function preparePrintCertificate(won, prizePoints, studentName, studentClass, isGirl, titleStr) {
   let totalPoints = 0;
   if (sessionCompletedLessons.length > 0) {
-    totalPoints = sessionCompletedLessons.reduce((sum, lesson) => sum + parseInt(lesson.points.replace(/,/g, ''), 10), 0);
+    totalPoints = sessionCompletedLessons.reduce((sum, lesson) => sum + parseInt(lesson.points.replace(/,/g, '')), 0);
   } else {
-    totalPoints = parseInt(prizePoints.replace(/,/g, ''), 10);
+    totalPoints = parseInt(prizePoints.replace(/,/g, ''));
   }
   const totalPointsFormatted = totalPoints.toLocaleString('en-US');
 
@@ -2517,7 +2559,7 @@ function preparePrintCertificate(won, prizePoints, studentName, studentClass, is
                 <tr>
                   <td>${idx + 1}</td>
                   <td dir="ltr">${item.lessonTitle}</td>
-                  <td style="font-weight: bold; color: ${item.level.includes('متقدم') ? '#10b981' : '#64748b'};">${item.level}</td>
+                  <td style="font-weight: bold; color: ${item.level.includes('محترف') ? '#ef4444' : (item.level.includes('متقدم') ? '#10b981' : '#64748b')};">${item.level}</td>
                   <td dir="ltr" style="font-weight: bold;">${item.time}</td>
                   <td style="font-weight: 900; color: #92400e;">${item.points}</td>
                 </tr>
@@ -2585,16 +2627,9 @@ function showSavedCertificate() {
     if (localHist) {
       const state = JSON.parse(localHist);
       if (state.studentName && state.studentName !== studentName && studentName !== '') {
+        alert("لقد قمتِ بتغيير اسم البطلة، لا يمكن عرض شهادة سابقة بهذا الاسم. يرجى لعب وحدة واحدة على الأقل لإنشاء شهادة جديدة.");
         sessionCompletedLessons = []; 
         updatePrevCertBox();
-        openModal(`
-          <div class="no-print">
-            <div class="modal-icon">⚠️</div>
-            <h2 class="modal-title">تنبيه</h2>
-            <p class="modal-text">لقد قمتِ بتغيير اسم البطلة، لا يمكن عرض شهادة سابقة بهذا الاسم. يرجى اجتياز وحدة واحدة على الأقل لإنشاء شهادة جديدة.</p>
-            <button class="btn-action btn-gold" onclick="closeModal()">حسناً</button>
-          </div>
-        `);
         return;
       }
     }
@@ -2603,7 +2638,7 @@ function showSavedCertificate() {
   const studentClass = ($('studentClass')?.value || '').trim() || 'الصف الخامس الابتدائي';
   const nameToUse = studentName || 'طالبة المستقبل';
   const isGirl = true;
-  const titleStr = UNITS_DATA[currentUnit] ? UNITS_DATA[currentUnit].title : (sessionCompletedLessons.length > 0 ? sessionCompletedLessons[sessionCompletedLessons.length - 1].lessonTitle : "Unit 1: Personal Interests");
+  const titleStr = UNITS_DATA[currentUnit] ? UNITS_DATA[currentUnit].title : "Personal Interests";
 
   preparePrintCertificate(true, '1,000,000', nameToUse, studentClass, isGirl, titleStr);
   
@@ -2655,22 +2690,9 @@ function exitApplication() {
       <h2 class="modal-title">خروج من اللعبة</h2>
       <p class="modal-text">هل أنتِ متأكدة أنكِ تريدين الخروج من اللعبة نهائياً؟ 🌸</p>
       <div class="actions-cluster">
-        <button class="btn-action btn-danger-outline" style="background:var(--danger); color:#fff !important;" onclick="performExitApp()">نعم، خروج</button>
+        <button class="btn-action btn-danger-outline" style="background:var(--danger); color:#fff !important;" onclick="window.close(); document.body.innerHTML='<div style=\\'display:flex; height:100vh; align-items:center; justify-content:center; flex-direction:column; background:var(--bg-dark);\\'><h1 class=\\'title-gold\\'>إلى اللقاء يا بطلة! 🌸</h1><p style=\\'color:var(--text-main); font-weight:bold;\\'>تم إغلاق اللعبة بنجاح.</p></div>';">نعم، خروج</button>
         <button class="btn-action btn-outline" onclick="closeModal()">إلغاء</button>
       </div>
-    </div>
-  `);
-}
-
-function performExitApp() {
-  clearInterval(timerInterval);
-  try { window.close(); } catch(e) {}
-  openModal(`
-    <div class="no-print">
-      <div class="modal-icon">🌸</div>
-      <h2 class="modal-title">إلى اللقاء يا بطلة!</h2>
-      <p class="modal-text">تم إنهاء الجلسة بنجاح. يمكنكِ إغلاق علامة التبويب الآن أو العودة للعبة.</p>
-      <button class="btn-action btn-gold" onclick="exitToMainMenu()">العودة للعبة</button>
     </div>
   `);
 }
